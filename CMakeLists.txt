@@ -63,11 +63,14 @@ target_include_directories(engine_tests PRIVATE bench)
 target_link_libraries(engine_tests PRIVATE engine engine_options GTest::gtest_main)
 gtest_discover_tests(engine_tests)
 
-# Separate program, because it replaces the global operator new.
-add_executable(allocation_tests tests/allocation_test.cpp)
-target_include_directories(allocation_tests PRIVATE bench)
-target_link_libraries(allocation_tests PRIVATE engine engine_options GTest::gtest_main)
-gtest_discover_tests(allocation_tests)
+# Separate program, because it replaces the global operator new. Sanitizers replace
+# it too, and the two clash on Linux, so sanitizer builds leave this program out.
+if(NOT ENGINE_SANITIZE AND NOT ENGINE_SANITIZE_THREADS)
+  add_executable(allocation_tests tests/allocation_test.cpp)
+  target_include_directories(allocation_tests PRIVATE bench)
+  target_link_libraries(allocation_tests PRIVATE engine engine_options GTest::gtest_main)
+  gtest_discover_tests(allocation_tests)
+endif()
 
 if(ENGINE_BUILD_BENCHMARKS)
   set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)

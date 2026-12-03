@@ -63,7 +63,7 @@ The other presets are `debug`, `asan` (address and undefined-behavior sanitizers
 - **Planted bugs:** 11 deliberate bugs in the fast book and bitmap were all caught by the
   differential test. Weakening any one of the ring's four acquire/release operations was
   reported by ThreadSanitizer in 10 of 10 runs. This was done by hand and is not in CI.
-- **Allocation test:** replaces `operator new` and counts calls.
+- **Allocation test:** replaces `operator new` and counts calls (debug and release only).
 - **Real data:** see the next section.
 
 ## Nasdaq ITCH replay
